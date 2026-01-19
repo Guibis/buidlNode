@@ -4,6 +4,10 @@ let tempBooks = ["The Hobbit", "1984"];
 
 app.use(express.json());
 
+app.use((req, res, next) => {
+    next();
+});
+
 app.get("/status", (req, res) => {
     res.send({ status: "online", message: "Ready to log books" });
 });
