@@ -1,5 +1,8 @@
 const express = require("express");
+const cors = require("cors");
 const app = express();
+app.use(cors());
+
 let tempBooks = ["The Hobbit", "1984"];
 
 app.use(express.json());
@@ -9,7 +12,7 @@ app.use((req, res, next) => {
 });
 
 app.get("/status", (req, res) => {
-    res.send({ status: "online", message: "Ready to log books" });
+    res.send({ status: "online", message: "Server is alive!" });
 });
 
 app.post("/echo", (req, res) => {
